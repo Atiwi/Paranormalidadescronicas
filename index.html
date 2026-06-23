@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Instituto Paranormal Silva</title>
+
+<style>
+
+
+
+    
+/* GIFS HORRIVELMENTE POSICIONADOS */
+
+.gif-fantasma{
+    position:absolute;
+    top:40px;
+    left:-30px;
+    transform:rotate(-27deg);
+    z-index:999;
+}
+
+.gif-caveira{
+    position:absolute;
+    top:350px;
+    right:-20px;
+    transform:rotate(43deg);
+    z-index:999;
+}
+
+.gif-fogo{
+    position:absolute;
+    top:900px;
+    left:75%;
+    transform:rotate(-61deg);
+    z-index:999;
+}
+
+.gif-olho{
+    position:absolute;
+    bottom:20px;
+    right:15px;
+    transform:rotate(17deg);
+    z-index:9999;
+}
+
+.gif-olho1{
+    position:fixed;
+    bottom:120px;
+    right:25px;
+    transform:rotate(-12deg);
+    z-index:9999;
+}
+
+.gif-olho2{
+    position:fixed;
+    bottom:150px;
+    right:45px;
+    transform:rotate(27deg);
+    z-index:9999;
+}
+
+.gif-olho3{
+    position:fixed;
+    bottom:20px;
+    right:15px;
+    transform:rotate(-41deg);
+    z-index:9999;
+}
+
+.gif-olho4{
+    position:fixed;
+    bottom:40px;
+    right:150px;
+    transform:rotate(15deg);
+    z-index:9999;
+}
+
+.gif-olho5{
+    position:fixed;
+    bottom:40px;
+    right:150px;
+    transform:
+    rotate(66deg)
+    translate(-50%, -50%);
+    opacity: 0.2;;
+    z-index:999;
+}
+
+
+.gif-pentagrama{
+    position:absolute;
+    top:500px;
+    left:50%;
+    transform:
+        translateX(-50%)
+        rotate(23deg);
+    opacity:0.25;
+    z-index:1;
+}
+
+
+body{
+    background:#111;
+    color:#00ff00;
+    font-family:"Ink Free", cursive;
+    text-align:center;
+}
+
+.container{
+    width:900px;
+    margin:auto;
+    background:black;
+    border:5px dashed red;
+    padding:20px;
+}
+
+h1{
+    color:yellow;
+    font-size:48px;
+    text-shadow:3px 3px red;
+}
+
+.blink{
+    animation: pisca 0.5s infinite;
+}
+
+@keyframes pisca{
+    50%{
+        opacity:0;
+    }
+}
+
+.servico{
+    border:3px solid lime;
+    margin:10px;
+    padding:10px;
+    background:#222;
+}
+
+.marquee{
+    color:red;
+    font-weight:bold;
+    font-size:24px;
+}
+
+.botao{
+    background:red;
+    color:white;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    cursor:pointer;
+}
+
+.contador{
+    margin-top:20px;
+    color:cyan;
+}
+
+.botao-musica{
+    position:fixed;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%) rotate(-3deg);
+
+    z-index:99999999;
+
+    font-size:80px;
+    font-weight:bold;
+
+    padding:25px 50px;
+
+    background:red;
+    color:yellow;
+
+    border:8px dashed lime;
+
+    box-shadow:
+        0 0 20px red,
+        0 0 40px yellow,
+        0 0 60px lime;
+
+    cursor:pointer;
+
+    animation:piscando 0.4s infinite;
+}
+
+@keyframes piscando{
+    50%{
+        transform:
+            translateX(-50%)
+            rotate(3deg)
+            scale(1.05);
+    }
+}
+
+.sumindo{
+    animation: evaporar 1s forwards;
+}
+
+@keyframes evaporar{
+    0%{
+        opacity:1;
+        transform:translateX(-50%) scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateX(-50%) scale(2);
+    }
+}
+
+/* SEÇÃO EXORCISTA DO SITE */
+.secao-exorcista {
+    border: 5px double yellow;
+    background: #111; /* Roxo sombrio */
+    margin: 30px 0;
+    padding: 20px;
+}
+
+.foto-exorcista {
+    border: 4px ridge #00ff00; /* Borda verde limão clássica */
+    box-shadow: 0 0 15px red;
+    /* Efeito de rotação de gif mal posicionado para combinar com o site */
+    transform: rotate(2deg); 
+    margin-bottom: 15px;
+}
+
+.titulo-exorcista {
+    color: #ff00ff !important; /* Rosa choque */
+    text-shadow: 2px 2px #fff;
+    font-size: 32px;
+}
+
+.lista-poderes {
+    text-align: left;
+    display: inline-block;
+    color: #fff;
+    font-size: 18px;
+    background: rgba(51, 51, 51, 0.6);
+    padding: 10px;
+    border-left: 5px solid red;
+}
+
+/* CONFIGURAÇÃO DO FOGO AZUL NAS LATERAIS */
+
+/* Base para todos os fogos laterais */
+.fogo-lateral {
+    position: absolute; /* Prende o fogo na tela */
+    top: 0; /* Começa no topo */
+    height: 50vh; /* Ocupa toda a altura da tela */
+    width: auto; /* Mantém a proporção da imagem */
+    z-index: 1000; /* Fica acima do body, mas abaixo de alguns elementos mais importantes */
+    opacity: 0.8; /* Um pouco transparente para misturar */
+    mix-blend-mode: color-dodge; /* Mistura o fogo com o fundo escuro (DÁ UM EFEITO LEGAL) */
+}
+
+/* Fogo do lado esquerdo */
+.fogo-esquerdo {
+    left: 0;
+    transform: rotateY(180deg); /* Inverte para ficar simétrico */
+}
+
+/* Fogo do lado direito */
+.fogo-direito {
+    right: 0;
+}
+
+/* AJUSTE DO CONTAINER PARA NÃO FICAR EMBAIXO DO FOGO */
+.container {
+    position: relative;
+    z-index: 1001; /* Fica acima do fogo */
+}
+
+
+/* Estilo para textos neon soltos, GIGANTES e QUASE INVISÍVEIS */
+.neon-text {
+  position: absolute;
+  color: transparent; 
+  -webkit-text-stroke: 2px currentColor; 
+  font-family: "Yu Gothic", Gadget, sans-serif; 
+  font-size: 55px; 
+  z-index: 9999;
+  pointer-events: none; 
+  
+  /* O SEGREDO DA TRANSPARÊNCIA ALTERADA: */
+  opacity: 0.25; /* 0.25 significa 25% de visibilidade (bem transparente!). Se quiser ainda mais sumido, mude para 0.15 */
+
+  /* Animação paranormal modificada */
+  animation: neon-pulsar 1.5s ease-in-out infinite alternate;
+}
+
+/* Faz o fantasma piscar suavemente entre quase sumido e um pouco mais visível */
+@keyframes neon-pulsar {
+  0% {
+    text-shadow: 0 0 4px currentColor, 0 0 10px currentColor;
+    opacity: 0.15; /* Quase sumindo totalmente */
+  }
+  100% {
+    text-shadow: 0 0 12px currentColor, 0 0 25px currentColor;
+    opacity: 0.35; /* Aparecendo de leve */
+  }
+}
+
+/* Animação para piscar */
+@keyframes neon-blink {
+  0%, 100% {
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+  }
+  50% {
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00;
+    opacity: 0.8;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<img src="fire-flames.gif" class="fogo-lateral fogo-esquerdo" alt="Fogo Azul Mal Recortado">
+<img src="fire-flames.gif" class="fogo-lateral fogo-esquerdo" alt="Fogo Azul Mal Recortado" style="top: 60%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-esquerdo" alt="Fogo Azul Mal Recortado" style="top: 120%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-esquerdo" alt="Fogo Azul Mal Recortado" style="top: 180%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-esquerdo" alt="Fogo Azul Mal Recortado" style="top: 240%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-esquerdo" alt="Fogo Azul Mal Recortado" style="top: 300%;">
+
+<img src="fire-flames.gif" class="fogo-lateral fogo-direito" alt="Fogo Azul Mal Recortado">
+<img src="fire-flames.gif" class="fogo-lateral fogo-direito" alt="Fogo Azul Mal Recortado" style="top: 60%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-direito" alt="Fogo Azul Mal Recortado" style="top: 120%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-direito" alt="Fogo Azul Mal Recortado" style="top: 180%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-direito" alt="Fogo Azul Mal Recortado" style="top: 240%;">
+<img src="fire-flames.gif" class="fogo-lateral fogo-direito" alt="Fogo Azul Mal Recortado" style="top: 300%;">
+<button
+id="botaoMusica"
+class="botao-musica"
+onclick="ativarMusica()">
+
+⚠⚠⚠ CLIQUE AQUI PARA PROTEÇÃO ESPIRITUAL IMEDIATA ⚠⚠⚠
+
+</button>
+
+<audio id="bgm" loop>
+    <source src="YTDown_YouTube_GO-GO-REIGEN-EXTENDED-Mob-psycho-100-OST_Media_6Aj7FCyTVe8_007_128k.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function ativarMusica() {
+
+    const musica = document.getElementById("bgm");
+    const botao = document.getElementById("botaoMusica");
+
+    musica.play();
+
+    botao.classList.add("sumindo");
+
+    setTimeout(() => {
+        botao.remove();
+    }, 1000);
+}
+</script>
+
+
+
+
+
+<audio id="bgm" loop>
+    <source src="YTDown_YouTube_GO-GO-REIGEN-EXTENDED-Mob-psycho-100-OST_Media_6Aj7FCyTVe8_007_128k.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Fantasma perdido -->
+<img
+src="https://tenor.com/view/ghost-halloween-song-gif-12102675640598705358.gif"
+class="gif-fantasma"
+width="180">
+
+<!-- Caveira cobrindo conteúdo -->
+<img
+src="https://tenor.com/view/vibe-god-rizonieltv-beyond-alien-alien-in-sky-gif-875546534653816666.gif"
+class="gif-caveira"
+width="120">
+
+<!-- Fogo aleatório -->
+<img
+src="https://tenor.com/view/shane-ford-raven-heart-fire-tiger-gif-12477390355545532347.gif"
+class="gif-fogo"
+width="160">
+
+<!-- Olho observando -->
+<!-- OLHOS --> 
+<img src="https://cdn.discordapp.com/emojis/1337655505941692426.gif" class="olho1" width="90"> 
+<img src="https://cdn.discordapp.com/emojis/1337655505941692426.gif" class="olho2" width="120"> 
+<img src="https://cdn.discordapp.com/emojis/1337655505941692426.gif" class="olho3" width="70"> 
+<img src="https://cdn.discordapp.com/emojis/1337655505941692426.gif" class="olho4" width="150"> 
+<img src="https://cdn.discordapp.com/emojis/1337655505941692426.gif" class="olho5" width="300"> <!-- UFO --> 
+
+
+<!-- Pentagrama gigante atrás do texto -->
+<img
+src="https://cdn.discordapp.com/attachments/590330382159970304/1387954880337154269/B6C03B6F5E94C190CC221552F4524729.gif?ex=6a3b26b6&is=6a39d536&hm=9562943eedc613d41e5a502604cfcad7b061cc9c7543d8a210770ba8e5660aa4&"
+class="gif-pentagrama"
+width="500">
+
+
+<div class="container">
+
+<h1>𓂀 INSTITUTO ALICE ARATAKA 𓂀</h1>
+
+<p class="blink">
+ATENDENDO O BRASIL DESDE ANTES DA FUNDAÇÃO DO BRASIL!!!
+</p>
+
+<marquee class="marquee">
+ÚLTIMA HORA: Fantasma é avistado quebrando telhado de galinheiros em Parnaíba!!!
+</marquee>
+
+<br><br>
+
+<img src="https://i.imgur.com/VxQ9QfY.gif" width="250">
+
+<h2>VOCÊ ESTÁ SENDO ASSOMBRADO?</h2>
+
+<p>
+Nós resolvemos TODOS os problemas paranormais*
+</p>
+
+<small>
+*não garantimos resultados.
+</small>
+
+<div class="servico">
+<h3>Exorcismo Premium</h3>
+<p>Remove até 97% dos espíritos conhecidos pela ciência.</p>
+</div>
+
+<div class="servico">
+<h3>Remoção de Esspiritos Zombeteiros</h3>
+<p>Tiramos qualquer espirito maligno e vizinho chato da sua cola</p>
+</div>
+
+<div class="servico">
+<h3>Exorcismo Musical</h3>
+<p>Utilizamos de uma penca de musicas braasileiras com energia de exorcismo, como belchior</p>
+</div>
+
+<h2>DEPOIMENTOS</h2>
+
+<p>
+★★★★★<br>
+"Precisa não Alice"<br>
+- Nickolas, cliente.
+</p>
+
+<p>
+★★★★★<br>
+"Essa filha da puta lê mentes"<br>
+- Gabriela, cliente.
+</p>
+
+<button class="botao"
+onclick="alert('PQP TU TA MUITO FODIDO NEGUIN, COMPRA NOSSO SERVIÇO ANTES QUE TU MORRA')">
+ESCANEAR AURA
+</button>
+
+<!-- NOVA SEÇÃO DO EXORCISTA SUPREMO -->
+<div class="secao-secreta secao-exorcista">
+    <h2 class="titulo-exorcista">۝ CONHEÇA A GRANDE MESTRA EXORCISTA ۝</h2>
+    
+    <!-- Substitua o link abaixo pela sua foto (use o imgur se for hospedar na internet) -->
+    <img src="Sem título.png" 
+         alt="O Grande Paranormal" 
+         class="foto-exorcista" 
+         width="250">
+
+    <h3>Mestra Suprema Arataka Alice </h3>
+    <p style="color: cyan; font-style: italic;">"A maior paranormal do século XXI, treinado secretamente nas montanhas de Parnaíba."</p>
+    
+    <div class="lista-poderes">
+        <p>☞ <strong>Especialidades:</strong></p>
+        <ul>
+            <li>Exorcismo via spotify</li>
+            <li>Xingar a ideologia do fantasma e ele ficar triste</li>
+            <li>jogar aram maluco com o fantasma e fazer ele virar meu broder</li>
+            <li>Comer uma espiga de milho na frente do fantasma até ele ficar constrangido e ir embora</li>
+        </ul>
+    </div>
+    <p style="color: yellow; font-weight: bold; font-size: 20px;" class="blink">♨ ENERGIA ESPIRITUAL ATUAL: 99.9% ♨</p>
+</div>
+
+<div class="contador">
+Visitantes desde 2003:
+<br>
+<img src="https://hitwebcounter.com/counter/counter.php?page=7833015&style=0006&nbdigits=7&type=page&initCount=0">
+</div>
+
+<div class="neon-text" id="neon1">リモコン</div>
+<div class="neon-text" id="neon2">mulher pelada!</div>
+<div class="neon-text" id="neon3">Cuidado!</div>
+<div class="neon-text" id="neon4">Espiritos!</div>
+<div class="neon-text" id="neon5">Viadagem!</div>
+<div class="neon-text" id="neon6">Literatura cubana!</div>
+
+<br><br>
+
+<h3>📞 CONTATO</h3>
+<p>
+Telefone Astral: (00) 6666-1313
+</p>
+
+<p>
+Email: contato@naorespondemos.com
+</p>
+
+<p>
+© Instituto Arataka Alice - Certificado pela Associação Internacional de Especialistas em Coisas Estranhas
+</p>
+
+</div>
+
+<script>
+  function espalharTextosParanormais() {
+    const idsNeons = ["neon1", "neon2", "neon3", "neon4", "neon5", "neon6"];
+    
+    const coresNeon = [
+      "#00ff00", // Verde Limão
+      "#ff00ff", // Rosa Choque
+      "#00ffff", // Ciano
+      "#ffff00", // Amarelo
+      "#ff3300", // Laranja
+      "#ff0055"  // Vermelho
+    ];
+
+    // Nova estratégia: Divisão radical da tela em 4 quadrantes gigantes bem afastados
+    // Modifiquei as porcentagens para que eles fiquem bem longe do centro e uns dos outros
+const regioes = [
+      { minX: 2, maxX: 18, minY: 5, maxY: 25 },    // 1. Superior Esquerdo
+      { minX: 68, maxX: 82, minY: 5, maxY: 25 },   // 2. Superior Direito
+      
+      { minX: 2, maxX: 18, minY: 38, maxY: 58 },   // 3. Meio Esquerdo (Novo!)
+      { minX: 68, maxX: 82, minY: 38, maxY: 58 },   // 4. Meio Direito (Novo!)
+      
+      { minX: 2, maxX: 18, minY: 70, maxY: 90 },   // 5. Inferior Esquerdo
+      { minX: 68, maxX: 82, minY: 70, maxY: 90 }    // 6. Inferior Direito
+    ];
+
+    // Embaralha as regiões para garantir o caos a cada F5
+    regioes.sort(() => Math.random() - 0.5);
+
+    for (let i = 0; i < idsNeons.length; i++) {
+      const neonText = document.getElementById(idsNeons[i]);
+      if (!neonText) continue;
+
+      // Pega o quadrante isolado para este texto
+      const r = regioes[i];
+
+      // Sorteia a posição estritamente dentro daquele canto isolado
+      const randomLeft = Math.floor(Math.random() * (r.maxX - r.minX)) + r.minX + "%";
+      const randomTop = Math.floor(Math.random() * (r.maxY - r.minY)) + r.minY + "%";
+
+      // Ângulo paranormal (entre -25 e +25 graus para não quebrar a linha do texto)
+      const randomDeg = Math.floor(Math.random() * 50) - 25;
+
+      // Cor aleatória
+      const corEscolhida = coresNeon[Math.floor(Math.random() * coresNeon.length)];
+
+      // Aplica o exorcismo de posicionamento
+      neonText.style.left = randomLeft;
+      neonText.style.top = randomTop;
+      neonText.style.transform = `rotate(${randomDeg}deg)`;
+      neonText.style.color = corEscolhida;
+    }
+  }
+
+  // Ativa o script ao carregar a página
+  window.addEventListener("load", espalharTextosParanormais);
+</script>
+</body>
+</html>
